@@ -1,10 +1,6 @@
 # Quant8
 
-<!-- OWNER DESCRIPTION TEXT GOES HERE: the module owner will type/paste the
-     description of what this module is. The agent replaces this comment block
-     with that verbatim text. Everything below is written by the agent. -->
-
-_Placeholder — module description to be supplied by the owner._
+This is Quant8 An eight channel quantizer for VCV rack.It is fully accessible to blind users and fully compatible with rack access. I made it because I wanted to be able to select from a predefined bank of scales, as well as the traditional scales found in many quantizers. I also included the ability to be able to microtonally quantize your music, and I included the colundi Scale, a special scale developed and pioneered by the electronic musician Alexei Paralla. People who use the scale say that it helps them to connect to the universe in a more spiritual way, though I have no particular opinion on this myself.. Feel free to use the quantizer, report any bugs or errors you find, and if you are a developer and you feel it can be meaningfully improved in any way, please submit your contributions for review. Thank you very much for downloading and enjoy. This quantizer was completely vibe coded with AI, specifically open code. I am not a software developer and I do not claim to be.
 
 A polyphonic eight-channel pitch quantizer for VCV Rack with RackAccess-first
 design: eight independent pitch input/output pairs, twenty-eight built-in
