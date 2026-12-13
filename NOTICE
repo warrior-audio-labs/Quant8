@@ -1,0 +1,15 @@
+Quant8 notices
+==============
+
+Licence: GNU General Public License v3 or later (see LICENSE).
+
+Colundi scale data: the built-in Colundi factory scale embeds the
+37-pitch Colundi list created by Tubbutec, based on the data at
+colundi.net (the owner-supplied Colundi.scl file: 37 pitches from
+1933.72165 to 12141.34485 cents over an implicit unison, from a
+10.8 Hz base). Quant8 handles Colundi as an absolute-pitch
+collection with Reference Frequency/Degree mapping.
+
+Scala file support follows the public Scala .scl file format
+specification. Factory scale tables are factual pitch lists
+(standard scale definitions and equal-temperament divisions).

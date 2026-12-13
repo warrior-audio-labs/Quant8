@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="380" viewBox="0 0 420 380">
+<rect width="420" height="380" fill="#1f1f1f"/>
+<rect x="5" y="5" width="410" height="370" rx="4" fill="none" stroke="#555" stroke-width="1"/>
+<text x="210" y="16" fill="#f0f0f0" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Quant8</text>
+<text x="210" y="29" fill="#b0b0b0" font-family="Arial, sans-serif" font-size="8" font-weight="normal" text-anchor="middle">Polyphonic Quantizer</text>
+<text x="155" y="40" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Scale</text>
+<text x="95" y="40" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Scales</text>
+<text x="35" y="40" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Voice</text>
+<text x="215" y="40" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Split</text>
+<text x="275" y="40" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Behaviour</text>
+<text x="335" y="40" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Direction</text>
+<text x="35" y="92" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Root</text>
+<text x="95" y="92" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Fine</text>
+<text x="155" y="92" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Ref Deg</text>
+<text x="215" y="92" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Ref Freq</text>
+<text x="275" y="92" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Root Atten</text>
+<text x="335" y="92" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Root CV</text>
+<text x="395" y="92" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Dir CV</text>
+<text x="28" y="210" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">In 1</text>
+<text x="28" y="270" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Out 1</text>
+<text x="77" y="210" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">In 2</text>
+<text x="77" y="270" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Out 2</text>
+<text x="126" y="210" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">In 3</text>
+<text x="126" y="270" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Out 3</text>
+<text x="175" y="210" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">In 4</text>
+<text x="175" y="270" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Out 4</text>
+<text x="224" y="210" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">In 5</text>
+<text x="224" y="270" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Out 5</text>
+<text x="273" y="210" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">In 6</text>
+<text x="273" y="270" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Out 6</text>
+<text x="322" y="210" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">In 7</text>
+<text x="322" y="270" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Out 7</text>
+<text x="371" y="210" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">In 8</text>
+<text x="371" y="270" fill="#d8d8d8" font-family="Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle">Out 8</text>
+</svg>
