@@ -1,6 +1,7 @@
 #include "plugin.hpp"
 #include "ScaleData.hpp"
 #include "ScalaParser.hpp"
+#include "MantraBridge.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -35,6 +36,9 @@ struct Quant8 : Module {
 	int renamePendingVoice = -1;
 	std::string renamePendingText;
 	rack::WeakPtr<ui::TextField> renameFieldPtr;
+
+	mantra::MantraBridge bridge;
+	bool bridgeCapsWritten = false;
 
 	int lastScalesMode = 0;
 	int lastVoiceSel = -1;
@@ -111,6 +115,8 @@ struct Quant8 : Module {
 		json_t* oldJ = toJson();
 		voiceNames[v] = n;
 		refreshVoicePortNames();
+		bridge.setTarget("voice", v + 1, voiceNames[v]);
+		bridge.writeNames();
 		history::ModuleChange* h = new history::ModuleChange;
 		h->name = "rename voice";
 		h->moduleId = id;
@@ -304,6 +310,36 @@ struct Quant8 : Module {
 			configOutput(pitchOutput(ch), string::f("Pitch output %d", ch + 1));
 		}
 		refreshVoicePortNames();
+		initBridge();
+	}
+
+	void initBridge() {
+		bridge.init(this, "Quant8", "Quant8", "Quant8");
+		bridge.renameKinds = {"voice"};
+		bridge.invokeActions = {};
+		bridge.onRename = [this](const std::string& kind, int index, const std::string& name, int /*contextIndex*/) -> std::string {
+			if (kind != "voice")
+				throw std::runtime_error("Unknown rename target.");
+			int v = index - 1;
+			if (v < 0 || v >= 8)
+				throw std::runtime_error("Voice out of range.");
+			std::string n = sanitizeVoiceName(name);
+			if (n == voiceNames[v])
+				return n.empty() ? string::f("Voice %d name already cleared.", index) : string::f("Voice %d is already called %s.", index, n.c_str());
+			commitVoiceRename(v, n);
+			bridge.setTarget("voice", index, voiceNames[v]);
+			return n.empty() ? string::f("Cleared voice %d name.", index) : string::f("Renamed voice %d to %s.", index, n.c_str());
+		};
+		bridge.onInvoke = [](const std::string& /*action*/) -> std::string {
+			throw std::runtime_error("No actions are available for this module.");
+		};
+		syncBridgeNames();
+	}
+
+	void syncBridgeNames() {
+		for (int v = 0; v < 8; v++)
+			bridge.setTarget("voice", v + 1, voiceNames[v]);
+		bridge.writeNames();
 	}
 
 	int effDirection() {
@@ -358,6 +394,7 @@ struct Quant8 : Module {
 		statusLoadedName.clear();
 		statusNote.clear();
 		refreshVoicePortNames();
+		syncBridgeNames();
 		lastScaleParam = -1;
 		lastRootParam = -1;
 		lastModeParam = -1;
@@ -609,6 +646,7 @@ struct Quant8 : Module {
 			jsonToScale(cg, customGlobal);
 		customVersion++;
 		refreshVoicePortNames();
+		syncBridgeNames();
 		lastScalesMode = intParam(SCALES_MODE, 0, 1);
 		lastVoiceSel = -1;
 		if (lastScalesMode == 1) {
@@ -686,12 +724,20 @@ struct Quant8Widget : ModuleWidget {
 
 	void step() override {
 		ModuleWidget::step();
-		if (mod && mod->renamePending && !mod->renameFieldPtr.get()) {
-			int v = mod->renamePendingVoice;
-			std::string txt = mod->renamePendingText;
-			mod->renamePending = false;
-			mod->renameFieldPtr.set(NULL);
-			mod->commitVoiceRename(v, txt);
+		if (mod) {
+			if (mod->renamePending && !mod->renameFieldPtr.get()) {
+				int v = mod->renamePendingVoice;
+				std::string txt = mod->renamePendingText;
+				mod->renamePending = false;
+				mod->renameFieldPtr.set(NULL);
+				mod->commitVoiceRename(v, txt);
+			}
+			if (!mod->bridgeCapsWritten && !mod->bridge.moduleId().empty()) {
+				mod->bridge.writeCaps();
+				mod->syncBridgeNames();
+				mod->bridgeCapsWritten = true;
+			}
+			mod->bridge.step(system::getTime());
 		}
 		if (statusField && mod) {
 			std::string s = mod->getStatusText();
